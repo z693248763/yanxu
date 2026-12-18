@@ -40,11 +40,13 @@ def connect():
         c.close()
 
 
+class MissingPersonnel(ValueError):pass
+
 def _get(owner):
     with GUARD, connect() as c:
         row = c.execute('SELECT * FROM personnel WHERE account_id=?', (_owner(owner),)).fetchone()
     if row is None:
-        raise ValueError('当前账号尚未建立人员资料')
+        raise MissingPersonnel('当前账号尚未建立人员资料')
     result = dict(row)
     result['is_synthetic'] = bool(result['is_synthetic'])
     return result

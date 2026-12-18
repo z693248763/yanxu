@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import html.parser
+from token_meter import LimitError
 import io
 import json
 import math
@@ -667,6 +668,8 @@ def summarize(owner, paper_id, summarizer_callback, confirmed_cloud=False, proje
         chunks, vector_status = _make_chunks(paper_id, result)
     except PaperError as exc:
         error = (exc.code, str(exc).split(': ', 1)[-1])
+    except LimitError as exc:
+        error = ('MODEL_LIMIT', str(exc))
     except Exception:
         error = ('MODEL_SUMMARY_FAILED', '模型未完成可靠概述；未保存供应商错误正文或不完整输出')
     else:

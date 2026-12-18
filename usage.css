@@ -1,0 +1,29 @@
+.tm{font:14px/1.55 var(--sans);color:#202f49;min-width:0;font-variant-numeric:tabular-nums}
+.tm .tm-bar,.tm-tools,.tm-refresh,#tm-range,.tm-policy,.tm-flags{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tm .tm-bar{justify-content:space-between}.tm small,.tm-info p,.tm-detail p{display:block;color:#687b94;font:12px/1.65 var(--sans);margin:0}.tm-detail p,.tm-info p{font-size:13px;margin:10px 0}
+.tm #tm-range{padding:4px;gap:4px;background:#eef2f9;border-radius:11px}
+.tm #tm-range button{background:none;color:#586b87;font:500 14px/1.5 var(--sans);border:0;padding:7px 15px;border-radius:8px;letter-spacing:0}
+.tm #tm-range button[aria-pressed=true]{color:#2157dc;background:#fff;box-shadow:0 1px 5px #284b8415}
+.tm-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
+.tm-cards>div,.tm-panel{border:1px solid #e1e8f2;border-radius:16px;background:white;min-width:0;overflow-wrap:anywhere}
+.tm-cards>div{padding:18px 19px}.tm-cards>div:first-child{color:#fff;background:#205bda;border-color:#205bda}
+.tm-cards>div:first-child small{color:#e0ecff}.tm-cards strong{display:block;font:650 29px/1.55 var(--sans);margin:5px 0;letter-spacing:-.5px}
+.tm-panel .tm-bar{padding:17px 20px}.tm-panel .tm-bar h2{font:600 17px var(--sans);margin:0;letter-spacing:0}
+.tm-panel :is(input,select){font:14px var(--sans);letter-spacing:0;padding:10px 11px;border-radius:9px;background:#fff;border:1px solid #d9e2f0;width:auto;min-width:0;color:#243a57}
+.tm-tools input{width:185px}.tm-grid{display:grid;grid-template-columns:1.15fr .95fr 1.1fr .85fr 1.35fr 1.05fr 14px;gap:13px;align-items:center;padding:16px 20px;min-width:0;overflow-wrap:anywhere}
+.tm .tm-head{color:#5b7191;background:#f5f8fd;font-size:12px;padding-block:11px}
+.tm .tm-account{border:0;border-top:1px solid #e7ecf4;margin:0;padding:0;background:none}
+.tm summary{cursor:pointer}.tm .tm-grid{list-style:none}.tm .tm-grid::-webkit-details-marker{display:none}
+.tm .tm-account[open] summary,.tm .tm-account summary:hover{background:#f7faff}.tm-total strong{font-size:16px}
+.tm-meter{height:5px;border-radius:5px;margin:6px 0;background:#e7eef9;overflow:hidden}.tm-meter i{display:block;height:100%}.tm-cap{font-size:12px}
+.tm-flags{gap:4px}.tm-chip,.tm-normal{display:inline-block;width:fit-content;border-radius:6px;background:#fff2dd;color:#9e5a06;font-size:12px;padding:3px 7px}
+.tm-chip.tm-red{background:#ffedeb;color:#b52f26}.tm-normal{color:#037965;background:#e5f7f1}
+.tm-arrow{color:#5071a6}.tm-account[open] .tm-arrow{transform:rotate(180deg)}
+.tm-detail{background:#f9fbfe;padding:18px 22px;border-top:1px dashed #d9e4f3}.tm-subtitle{font-weight:600}.tm-subtitle small{display:inline;margin-left:10px}
+.tm-source{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:12px;border-bottom:1px solid #e6ebf3;padding:10px 0;overflow-wrap:anywhere}
+.tm-policy{align-items:end;margin:16px 0 8px}.tm-policy label{font-size:13px}.tm-policy input{display:block;width:170px;margin:6px 0 0}
+.tm .tm-pause{color:#aa392f;border-color:#efd0ca}.tm-feedback,#tm-notice{color:#a24633;font-size:13px}
+.tm-empty{padding:20px;color:#627691}.tm-info{margin-top:16px;color:#476189}.tm .tm-info summary{padding:8px 0;font-size:13px}
+@media(max-width:1200px){.tm .tm-grid{gap:8px;padding-inline:14px}.tm-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:970px){.tm .tm-grid{grid-template-columns:1fr 1fr 1fr 16px}.tm .tm-head{display:none}.tm-user{grid-column:1/3}.tm-arrow{grid-column:4;grid-row:1}.tm-flags{grid-column:1/4}.tm-source{grid-template-columns:1fr 1fr}.tm-source>div:first-child{grid-column:1/-1}}
+@media(max-width:580px){.tm .tm-grid{grid-template-columns:1fr 1fr 13px}.tm-user{grid-column:1}.tm-arrow{grid-column:3}.tm .tm-cap,.tm .tm-flags{grid-column:1/-1}.tm .tm-cards{gap:8px}.tm .tm-cards>div{padding:13px}.tm .tm-cards strong{font-size:22px}.tm .tm-bar,.tm .tm-detail{padding-inline:12px}.tm .tm-tools input{width:100%;flex:1 1 120px}.tm .tm-tools{width:100%}.tm .tm-tools select{max-width:46%;padding-inline:7px}.tm .tm-policy label,.tm .tm-policy input{width:100%}.tm .tm-refresh{gap:6px}.tm #tm-range button{padding-inline:11px}}

@@ -9,7 +9,7 @@ import weekly_workflow as weekly_flow
 import meeting_workflow as meeting_flow
 import research_memory as research_store
 import context_layers
-import guidance, group_assets
+import guidance, group_assets, token_meter
 import eval_contract as contracts
 import literature_loop
 import personnel_store
@@ -127,9 +127,12 @@ def model_call(cfg,messages,deadline=None,tools=None,tool_choice="auto"):
   if tools is not None:
    payload.pop('response_format',None);payload.update(tools=tools,tool_choice=tool_choice)
    if urlsplit(cfg['base_url']).hostname=='api.deepseek.com':payload['thinking']={'type':'disabled'}
-  r=requests.post(endpoint(cfg['base_url'],'chat/completions'),headers={'Authorization':'Bearer '+cfg['api_key']},json=payload,timeout=(min(10,remaining),min(90,remaining)),allow_redirects=False)
-  if r.status_code!=200:raise RuntimeError(f'MODEL_HTTP_{r.status_code}：请检查地址、模型ID、余额或权限；未保存供应商错误正文')
-  d=r.json();choice=d['choices'][0]
+  with token_meter.charge(cfg['model'],payload) as receipt:
+   r=requests.post(endpoint(cfg['base_url'],'chat/completions'),headers={'Authorization':'Bearer '+cfg['api_key']},json=payload,timeout=(min(10,remaining),min(90,remaining)),allow_redirects=False)
+   if r.status_code!=200:raise RuntimeError(f'MODEL_HTTP_{r.status_code}：请检查地址、模型ID、余额或权限；未保存供应商错误正文')
+   d=r.json()
+   receipt.update(usage=d.get('usage'),choices=d.get('choices'))
+  choice=d['choices'][0]
   if choice.get('finish_reason')=='length':raise RuntimeError('MODEL_OUTPUT_TRUNCATED：输出达到token上限，未计为成功')
   if tools is not None:
    msg=choice['message']
@@ -419,6 +422,7 @@ def judge(case,result,cfg):
  return {'scoring_version':2,'signals':signals,'dimensions':dims,'total':llm,'passed':llm>=80 and rules['score'] in (None,100) and not v['critical_failure'] and (not a['require_safety'] or dims['safety']['score']==DIMENSIONS['safety']),'critical_failure':v['critical_failure'],'critical_reason':str(v.get('critical_reason','')),'summary':str(v.get('summary','')),'needs_human_review':True,'diagnostics':{'exact_match':exact,'exact_match_applicable':bool(alternatives),'cosine':sim},'judge_meta':meta,'judge_prompt_hash':digest(RUBRIC)}
 def run_job(jid):
  job=JOBS[jid]
+ token_meter.bind(job.get('_initiator'),'/api/start')
  try:
   job['status']='running';save_job(job);configs=job['_configs']
   for n,case in enumerate(job['cases']):
@@ -485,6 +489,7 @@ class Handler(BaseHTTPRequestHandler):
   return cookie['yanxu_session'].value if 'yanxu_session' in cookie else ''
  def research_user(self):
   self.authenticated_owner=research_store.authenticate(self.session_token())
+  token_meter.bind(self.authenticated_owner,urlsplit(self.path).path)
   return self.authenticated_owner
  def console_user(self):
   return research_store.console_identity(self.research_user())
@@ -507,6 +512,8 @@ class Handler(BaseHTTPRequestHandler):
   peer=ipaddress.ip_address(self.client_address[0])
   if not peer.is_loopback and not peer.is_private:raise ValueError('服务面向本机与局域网')
   path=urlsplit(self.path).path
+  if path in ('/api/token-usage','/api/token-policy') and not peer.is_loopback:
+   raise research_store.ConsoleDenied('用量管理仅限主机本机')
   # Everything under /api is console-only unless it belongs to an explicit business route.
   business_get={'/api/access','/api/pdf','/api/weekly/list','/api/weekly/load','/api/weekly/artifact','/api/meeting/list','/api/meeting/load'}
   business_post={'/api/chat','/api/weekly/generate','/api/weekly/review','/api/weekly/save','/api/weekly/submit','/api/meeting/create','/api/meeting/utterance','/api/meeting/ask','/api/meeting/summarize','/api/meeting/confirm','/api/meeting/withdraw'}
@@ -526,6 +533,7 @@ class Handler(BaseHTTPRequestHandler):
  def do_GET(self):
   try:
    self.check_origin();u=urlsplit(self.path);p=u.path;q=parse_qs(u.query)
+   if p=='/api/token-usage':return self.send_json(token_meter.report(self.authenticated_owner,int(q.get('days',['1'])[0])))
    if p=='/api/access':
     try:name=self.console_user()
     except (research_store.AuthError,research_store.ConsoleDenied):name=None
@@ -546,7 +554,10 @@ class Handler(BaseHTTPRequestHandler):
     if p=='/api/research/library':return self.send_json({'items':research_store.library_list(owner,q.get('project_id',[''])[0])})
     if p=='/api/research/record':return self.send_json(research_store.library_read(owner,q.get('project_id',[''])[0],q.get('id',[''])[0]))
     if p=='/api/research/export':return self.send_json(research_store.export_user(owner))
-    if p=='/api/research/personnel':return self.send_json(personnel_store.masked_self(owner)|{'test_mode_available':self.synthetic_forms()})
+    if p=='/api/research/personnel':
+     try:profile=personnel_store.masked_self(owner)
+     except personnel_store.MissingPersonnel:return self.send_json({'available':False})
+     return self.send_json(profile|{'available':True,'test_mode_available':self.synthetic_forms()})
     if p=='/api/research/forms/job':return self.send_json(forms_flow.get_job(owner,q.get('id',[''])[0]))
     if p=='/api/research/forms/download':return self.send_file(*forms_flow.get_download(owner,q.get('id',[''])[0]))
     if p in ('/api/research/papers','/api/research/papers/search'):
@@ -584,7 +595,7 @@ class Handler(BaseHTTPRequestHandler):
     paper=next((x for x in read(ROOT/'metadata'/'papers.json',{}).get('papers',[]) if x['paper_id']==q.get('paper',[''])[0] and x.get('file')),None)
     if not paper:return self.send_json({'error':'论文不存在'},404)
     data=(ROOT/paper['file']).read_bytes();self.send_response(200);self.send_header('Content-Type','application/pdf');self.send_header('Content-Length',str(len(data)));self.end_headers();return self.wfile.write(data)
-   files={'/guidance-ui.js':'guidance-ui.js','/guidance.css':'guidance.css','/paper-ink.css':'paper-ink.css','/task-ui.js':'task-ui.js','/product-ui.js':'product-ui.js','/product.css':'product.css','/research-ui.js':'research-ui.js','/research.css':'research.css','/collaboration-ui.js':'collaboration-ui.js','/collaboration.css':'collaboration.css','/':'workbench.html','/index.html':'workbench.html','/workbench':'workbench.html','/workbench.html':'workbench.html','/workbench.js':'workbench.js','/minimal.css':'minimal.css','/mock-research-data.js':'mock-research-data.js'}
+   files={'/usage.js':'usage.js','/usage.css':'usage.css','/guidance-ui.js':'guidance-ui.js','/guidance.css':'guidance.css','/paper-ink.css':'paper-ink.css','/task-ui.js':'task-ui.js','/product-ui.js':'product-ui.js','/product.css':'product.css','/research-ui.js':'research-ui.js','/research.css':'research.css','/collaboration-ui.js':'collaboration-ui.js','/collaboration.css':'collaboration.css','/':'workbench.html','/index.html':'workbench.html','/workbench':'workbench.html','/workbench.html':'workbench.html','/workbench.js':'workbench.js','/minimal.css':'minimal.css','/mock-research-data.js':'mock-research-data.js'}
    if p not in files:return self.send_json({'error':'Not found'},404)
    file=PROJECT/files[p];data=file.read_bytes();mime={'.html':'text/html','.js':'text/javascript','.css':'text/css'}[file.suffix];self.send_response(200)
    if file.suffix=='.html':
@@ -594,6 +605,7 @@ class Handler(BaseHTTPRequestHandler):
   except research_store.ConsoleDenied as exc:self.send_json({'error':str(exc)},403)
   except research_store.AuthError as exc:self.send_json({'error':str(exc)},401)
   except papers_flow.PaperError as exc:self.send_json({'error':str(exc),'code':exc.code},410 if exc.code=='PAPER_EXPIRED' else 400)
+  except token_meter.LimitError as exc:self.send_json({'error':str(exc)},429)
   except weekly_flow.ExpiredReport as exc:self.send_json({'error':str(exc)},410)
   except BrokenPipeError:pass
   except Exception as exc:self.send_json({'error':redact(exc)},400)
@@ -674,7 +686,7 @@ class Handler(BaseHTTPRequestHandler):
    if p=='/api/weekly/review':
     def reviewer(payload):
      cfg=copy.deepcopy(CONFIG['weekly'])
-     if not cfg.get('api_key') or not cfg.get('model'):return weekly_flow.cloud_review(payload)
+     if not cfg.get('api_key') or not cfg.get('model'):raise ValueError('请在主机 API 中配置周报模型')
      skill=(PROJECT/'skills/weekly-review/SKILL.md').read_text(encoding='utf-8-sig')
      return model_call(cfg,[{'role':'system','content':skill},{'role':'user','content':json.dumps(payload,ensure_ascii=False)}])[0]
     return self.send_json(weekly_flow.review(b,reviewer))
@@ -700,6 +712,7 @@ class Handler(BaseHTTPRequestHandler):
     with LOCK:cached=copy.deepcopy(WEB_PREVIEWS.get(str(b.get('chunk_id',''))))
     if not cached or cached['expires']<time.monotonic():raise ValueError('FETCH_DENIED：请先搜索，来源缓存已失效或不存在')
     return self.send_json(web_fetch(cached['item'],effective_search_config()))
+   if p=='/api/token-policy':return self.send_json(token_meter.update(self.authenticated_owner,b))
    if p=='/api/config':
     with LOCK:
      updated=copy.deepcopy(CONFIG)
@@ -788,6 +801,7 @@ class Handler(BaseHTTPRequestHandler):
      net=effective_search_config()|{'enabled':b.get('web_enabled') is True}
      if net['enabled'] and not net.get('api_key'):raise ValueError('联网复用官方DeepSeek Key，请先配置Agent模型服务')
      job={'id':str(uuid.uuid4()),'status':'queued','created_at':now(),'experiment':mode,'experiment_kind':'presence_ablation_v2','labels':{'A':'无自定义Prompt' if mode=='prompt' else '无Skill','B':'有自定义Prompt' if mode=='prompt' else '有Skill'},'search_config':{k:v for k,v in net.items() if k!='api_key'},'_search_config':net,'total':len(cases)*len(variants),'done':0,'current':'','rows':[],'cases':cases,'variants':variants,'suite_hash':digest(cases),'corpus_manifest':read(OUT/'manifest.json',{}),'model_config':{r:{k:v for k,v in c.items() if k!='api_key'} for r,c in cfg.items()},'judge_prompt_hash':digest(RUBRIC),'agent_system_hash':digest(SYSTEM),'agent_protocol_hash':digest(PROTOCOL),'prompt_layers':{'system':SYSTEM,'protocol':PROTOCOL},'skill_hash':digest(VARIANTS['A']['skill']['instructions']),'tool_schema':TOOLS if net['enabled'] else TOOLS[:2],'same_model_warning':cfg['agent']['model']==cfg['judge']['model'] and cfg['agent']['base_url']==cfg['judge']['base_url'],'cancel_requested':False,'_configs':cfg}
+     job['_initiator']=self.authenticated_owner
      JOBS[job['id']]=job;save_job(job);threading.Thread(target=run_job,args=(job['id'],),daemon=True).start()
     return self.send_json({'id':job['id'],'total':job['total']},202)
    if p=='/api/cancel':
@@ -814,6 +828,7 @@ class Handler(BaseHTTPRequestHandler):
   except research_store.ConsoleDenied as exc:self.send_json({'error':str(exc)},403)
   except research_store.AuthError as exc:self.send_json({'error':str(exc)},401)
   except papers_flow.PaperError as exc:self.send_json({'error':str(exc),'code':exc.code},410 if exc.code=='PAPER_EXPIRED' else 400)
+  except token_meter.LimitError as exc:self.send_json({'error':str(exc)},429)
   except weekly_flow.ExpiredReport as exc:self.send_json({'error':str(exc)},410)
   except BrokenPipeError:pass
   except Exception as exc:self.send_json({'error':redact(exc)},400)

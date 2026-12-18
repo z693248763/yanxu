@@ -206,7 +206,7 @@ function drawDesk(active){
  <button id="personal-new" class="rail-link">${icon('new',20)}开启新对话</button>
  <button id="find-chat" class="rail-link">${icon('search')}搜索对话<kbd>Ctrl K</kbd></button>
  <nav aria-label="科研工具"><div class="rail-label">科研工具</div>${navTools.map(link).join('')}</nav>
- <nav aria-label="师生协作"><div class="rail-label">师生协作</div>${link(['direction','我的研究方向','spark'])}${link(['mentor','导师页','people'])}${consoleAccess.console&&consoleAccess.host?link(['host','主机 API','console']):''}</nav>
+ <nav aria-label="师生协作"><div class="rail-label">师生协作</div>${link(['direction','我的研究方向','spark'])}${link(['mentor','导师页','people'])}${consoleAccess.console&&consoleAccess.host?link(['usage','Token 用量','chart'])+link(['host','主机 API','console']):''}</nav>
  <section id="history-list"></section></div>
  <div class="rail-foot">${personal?link(['memory','研究记忆','brain']):''}
  ${consoleAccess.console?link(['console','控制台','console']):''}
@@ -235,7 +235,7 @@ function drawDesk(active){
  $('#find-chat').onclick=openSearch;
  rail.querySelectorAll('[data-personal-tab]').forEach(b=>b.onclick=()=>{
   const key=b.dataset.personalTab;
-  if(key==='host'){view='console';tab='settings';render();return;}if(!personal&&['weekly','meeting'].includes(key)){openResearch(key);return;}if(['weekly','meeting','console'].includes(key))nav(key);else openResearch(key);
+  if(key==='host'||key==='usage'){view='console';tab=key==='usage'?'usage':'settings';render();return;}if(!personal&&['weekly','meeting'].includes(key)){openResearch(key);return;}if(['weekly','meeting','console'].includes(key))nav(key);else openResearch(key);
  });
  if($('#personal-project')){
   $('#personal-project').onchange=e=>{
