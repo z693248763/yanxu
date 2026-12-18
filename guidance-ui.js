@@ -147,7 +147,7 @@ const gxAssets={};
 function installHostSetup(){
  const panel=$('#panel');
  if(!consoleAccess.host){panel.innerHTML='<div class="gx gx-card"><h2>主机 API</h2><p>请在主机上登录管理员账号配置模型，其他设备直接使用已保存的连接。</p></div>';return;}
- panel.insertAdjacentHTML('afterbegin',`<section class="gx gx-card gx-intro"><h2>主机 API · 快速配置</h2><p>在下方「科研问答」中填写自选的模型服务地址、模型 ID 和 API Key。统一保存后，组员即可在对话、论文研读、组会、周报和评分中使用。</p><div class="row-actions">${gxButton('gx-shared','统一保存到三个服务',true)}${gxButton('gx-lib','管理组内知识库')}</div><p class="fine">将替换三个服务的现有连接。需要分别配置时，使用下方「保存连接」。检查连接读取已保存的配置。</p></section>`);
+ panel.insertAdjacentHTML('afterbegin',`<section class="gx gx-card gx-intro"><h2>主机 API · 快速配置</h2><p>只填一次下方「科研问答」的地址、模型 ID 和 API Key，即可同时用于对话、论文、组会、周报和评分。其他设备使用主机连接。</p><div class="row-actions">${gxButton('gx-shared','统一保存到三个服务',true)}${gxButton('gx-lib','管理组内知识库')}</div><p class="fine">将替换三个服务的现有连接。需要分别配置时，使用下方「保存连接」。检查连接读取已保存的配置。</p></section>`);
  $('#gx-shared').onclick=action(async()=>{
   const agent={base_url:$('#agent-url').value.trim(),model:$('#agent-model').value.trim(),api_key:$('#agent-key').value};
   if(!agent.model||!agent.base_url||$('#agent-clear').checked)throw Error('请填写科研问答的服务地址和模型 ID，并取消清除 Key');
@@ -161,7 +161,7 @@ async function assetsPanel(){
  if(!box.isConnected)return;
  if(!d.allowed){box.innerHTML='<h1>组内知识库</h1><section class="gx-card"><h2>开通资料检索</h2><p>请让主机管理员在「组内知识库 → 成员权限」填写你的研序账号：'+esc(personal.user.username)+'</p></section>';return;}
  const live=d.docs.filter(x=>x.active);
- box.innerHTML=`<div class="gx-header"><div><small>组内资料 · 检索与引用</small><h1>组内知识库</h1></div><span>${live.length} 份资料　${live.reduce((n,x)=>n+x.n,0)} 个片段</span></div>
+ box.innerHTML=`<div class="gx-header"><div><small>本机检索 · 无需模型</small><h1>组内知识库</h1></div><span>${live.length} 份资料　${live.reduce((n,x)=>n+x.n,0)} 个片段</span></div>
  ${d.admin?`<section class="gx-card gx-intro"><h2>把文件夹变成能提问的资料库</h2><p>选择本组可共享的 PDF、DOCX、PPTX、TXT、MD、CSV 或 HTML。每份最多 20 MB，重复文件自动跳过。</p>
  <input hidden type="file" multiple id="gx-files" accept=".txt,.csv,.md,.docx,.pdf,.pptx,.htm,.html"><input hidden type="file" webkitdirectory multiple id="gx-folder">
  <div class="row-actions">${gxButton('gx-pick','选择文件')}${gxButton('gx-dir','选择文件夹')}<button type="button" class="black-button" disabled id="gx-import">一键建库</button></div>
