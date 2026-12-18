@@ -1,0 +1,126 @@
+/* Paper & ink — shared final tokens across the workbench and the legacy workspace. */
+:root,body,body[data-workspace]{--paper:#faf9f5;--ink:#202522;--muted:#505b55;--line:#cad2c8;--border:var(--line);--accent:#215c50;--accent-strong:#17473d;--accent-line:#b8cabe;--accent-soft:#e8efe8;--soft:#f0f2eb;--green:var(--accent);--light:var(--accent-soft);--serif:'Songti SC','STSong','SimSun',Georgia,serif;--sans:'Segoe UI','Microsoft YaHei',system-ui,sans-serif}
+body,body[data-workspace]{background:var(--paper);color:var(--ink);filter:none}
+body .masthead{background:var(--paper);border-bottom:1px solid var(--line)}
+body .wordmark,body .home-space>h1,body .personal-heading h1,body .console-heading h1,body h1,body h2{font-family:var(--serif);color:var(--ink)}
+body .wordmark,body .eyebrow{color:var(--accent)}
+body .home-space .workspace-entry[data-entry=research]{background:#215c50;border-color:#215c50}
+body .home-space .workspace-entry[data-entry=weekly]{background:#445b49;border-color:#445b49}
+body .home-space .workspace-entry[data-entry=meeting]{background:#745835;border-color:#745835}
+body .home-space .workspace-entry h2{font-family:var(--serif)}
+body .personal-heading,body .product-heading,body .weekly-assistant{background:#edf1e9;border-color:var(--accent-line)}
+body .black-button,body .weekly-assistant .black-button,body #notification{background:#215c50;border-color:#215c50;color:#fff}
+body .warning,body .task-selected .warning{color:#854900;background:#faf0dc;border-color:#d5bc91}
+body .error-note,body .error{color:#a12832}
+body .fine,body .home-intro,body .home-footnote,body .field>span{color:var(--muted)}
+body :is(button,a,input,textarea,select,summary):focus-visible{outline:3px solid #005fcc;outline-offset:3px}
+#lit-start{display:grid;gap:14px;padding:20px;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+#lit-start button{justify-self:start}.task-shelf{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:24px 0}.task-shelf .field{flex:1;min-width:12em}
+#lit-detail details,#panel details:has(>pre){margin:12px 0;padding:12px 0;border-top:1px solid var(--line)}
+#lit-detail .table-wrap{max-width:100%;overflow:auto}#lit-detail td{min-width:7em;overflow-wrap:anywhere}#lit-detail pre{max-height:24rem;overflow:auto}
+
+.masthead [data-view="console"][hidden]{display:none}
+/* Evaluation list and review form; use the site's existing colour tokens. */
+.console-heading h1{margin:0}.eval-tabs,.eval-toolbar,.eval-filters,.eval-modal-head{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}.eval-tabs{margin:1rem 0}.eval-tabs button small{margin-left:.28rem}.eval-toolbar{margin:1.35rem 0 .7rem}.eval-toolbar h2{margin:0 auto 0 0}.eval-filters{margin:.75rem 0}.eval-filters input,.eval-filters select{width:auto;max-width:100%;min-width:0}.eval-filters input{flex:1;min-width:9rem}.eval-cases,.eval-cases tbody,.eval-cases tr,.eval-cases td{display:block;width:100%;min-width:0}.eval-cases,.eval-cases td{border:none;padding:0;background:none}.eval-cases tr{margin-bottom:.8rem}.eval-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}.eval-card-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:.8rem;align-items:center;padding:1rem}.eval-badge{display:inline-grid;place-content:center;text-align:center;min-width:4rem;padding:.4rem;border-radius:8px;background:var(--soft);color:var(--muted)}.eval-badge b{font-size:1.15rem;line-height:1.4}.eval-badge small,.eval-name small{font-size:.73rem}.eval-badge.done{background:var(--accent-soft);color:var(--accent)}.eval-badge.fail{color:#854900;background:#faf0dc}.eval-name{text-align:left;min-width:0;background:none;border:0;color:var(--ink);line-height:1.5;cursor:pointer;padding:0;overflow-wrap:anywhere}.eval-name strong,.eval-name small{display:block}.eval-name small{color:var(--muted);margin-top:.24rem}.eval-name:hover strong{text-decoration:underline}.eval-enable{white-space:nowrap;display:flex;align-items:center;gap:.35rem}.eval-enable input{width:auto}.eval-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--soft);border-top:1px solid var(--line)}.eval-strip div{text-align:center;padding:.35rem .2rem;display:grid;gap:.1rem}.eval-strip div+div{border-left:1px solid var(--line)}.eval-strip span{font-size:.72rem;color:var(--muted)}.eval-strip b{font-size:.85rem}.eval-modal-head{padding-right:2rem;margin-bottom:.8rem}.eval-modal-head h2{margin:.1rem 0}.eval-modal-head button{margin-left:auto}#detail-body>.eval-strip{margin-bottom:1rem}.audit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem 1rem}.audit-grid textarea,#case-question,#case-reference,#human-reason{min-height:4rem;height:5rem}.audit-grid .field{min-width:0}.eval-check{padding:.3rem 0}.eval-tabs button,.eval-card-top .outline-button{min-height:34px}.eval-card-top .outline-button{padding:.35rem .7rem}#rag-batch-output .table-wrap{max-height:28rem;overflow:auto}#rag-seed{max-width:100%}.eval-filters~table{table-layout:fixed}.console:has(.eval-tabs) .metrics,#rag-batch-output .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.eval-tabs button:focus-visible,.eval-name:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:760px){.eval-card-top{grid-template-columns:auto minmax(0,1fr);gap:.45rem}.eval-card-top .outline-button{justify-self:end}.eval-filters>*{flex:1 1 45%}.audit-grid{grid-template-columns:1fr}.console:has(.eval-tabs) .metrics,#rag-batch-output .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.eval-toolbar h2{width:100%}.eval-card-top{padding:.65rem}.eval-badge{min-width:3rem}.eval-name strong{font-size:.87rem}}
+
+/* Figma UE calibration: keep the palette; let remaining content determine height. */
+body .masthead {min-height:68px;padding-block:12px}
+body .home-space {padding-block:clamp(28px,4vw,56px)}
+body .home-space>h1 {margin:0}
+body .entry-grid {margin-top:32px}
+body .home-space .workspace-entry,body .home-space .workspace-entry:first-child {min-height:0;padding:24px;gap:16px}
+body .home-space .workspace-entry h2,body .home-space .workspace-entry .entry-action {margin:0;padding:0}
+body .console {width:100%;max-width:1344px;margin-inline:auto;padding-inline:clamp(16px,2.4vw,32px)}
+body .console-heading {padding-block:20px}
+.console-page-picker {display:none}
+.rag-workspace,.rag-workspace #rag-form {display:grid;gap:24px;min-width:0}
+.rag-workspace :is(.field,.mini-grid,.row-actions),.rag-workspace .metrics {margin:0}
+.rag-workspace .field>span,.audit-pane .field>span {display:block;margin-bottom:8px}
+.rag-workspace :is(input,select,textarea),.eval-filters :is(input,select) {width:100%;max-width:100%;min-width:0;min-height:44px;padding:9px 12px;font:inherit;line-height:1.45;background:white;color:var(--ink);border:1px solid var(--accent-line);border-radius:7px}
+.rag-workspace :is(input,select,textarea):disabled {opacity:.65}
+.rag-suite-bar {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.rag-actions {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.rag-actions button,.eval-tabs button,.eval-card-top .outline-button,.eval-modal-head .outline-button {min-height:44px}
+.rag-workspace #rag-query {min-height:5.5rem}
+.rag-params,.rag-workspace .mini-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rag-workspace summary,.eval-card summary {cursor:pointer}
+#rag-gold {padding:12px 0;border-block:1px solid var(--line)}
+#rag-gold summary span {color:var(--muted);margin-left:8px;font-size:.85em}
+#rag-gold .mini-grid {margin-top:12px}
+:is(#rag-label-reason,#rag-output,#suite-empty):empty {display:none}
+.rag-workspace #rag-batch-output {margin-top:4px;min-width:0}
+.rag-workspace .eval-toolbar {margin:0 0 16px}
+.rag-counts {display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:12px 0 20px;color:var(--muted)}
+.rag-filter {display:flex;align-items:center;gap:12px;margin:12px 0}.rag-filter select {width:auto}
+#rag-batch-rows p {overflow-wrap:anywhere}
+#rag-batch-output :is(td,th):nth-last-child(-n+2) {text-align:right;font-variant-numeric:tabular-nums}
+.eval-filters {display:grid;grid-template-columns:minmax(12em,1fr) minmax(9em,.5fr) minmax(12em,.75fr) auto;gap:12px;align-items:center;margin-bottom:20px}
+.eval-filters #case-search {min-width:0}
+.eval-card-top {padding:16px 20px}.eval-name strong {font-size:15px}.eval-strip div {padding:8px}
+.eval-strip b,.metric-value {font-variant-numeric:tabular-nums}
+body dialog:has(.detail-columns) {width:min(1280px,calc(100vw - 48px));padding:24px;max-height:92dvh}
+.detail-columns {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.detail-columns :is(.case-context,.audit-pane) {min-width:0;overflow-wrap:anywhere}
+.case-context {display:grid;gap:16px}.case-context>:is(.field,.detail-answer,p){margin:0}
+.detail-columns .audit-pane {border:0;border-left:1px solid var(--line);padding:0 0 0 24px;margin:0;container-type:inline-size}
+.audit-pane h3 {margin:0 0 16px}
+.detail-columns .audit-grid {gap:16px 12px}
+.detail-columns .audit-grid .field {margin:0}
+.audit-grid+.checkbox-line {margin-top:16px}
+@container (max-width:420px) {.audit-pane .audit-grid {grid-template-columns:minmax(0,1fr)}}
+.eval-modal-head {padding-right:44px;gap:12px;margin:0 0 20px}.eval-modal-head .eval-enable {margin-left:auto;min-height:44px}.eval-modal-head button {margin-left:0}
+body dialog .close {min-width:44px;min-height:44px;right:8px;top:8px;line-height:1}
+.console .eval-layout {grid-template-columns:minmax(0,1fr) minmax(240px,300px)}
+@media(min-width:1024px) {
+ .rag-workspace #rag-form {grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);align-items:start}
+ #rag-form>.field {grid-row:1/3}#rag-form>#rag-gold {grid-column:2}#rag-form>.rag-actions {grid-column:1/-1}
+}
+@media(max-width:1023px) {
+ .detail-columns {grid-template-columns:minmax(0,1fr)}
+ .detail-columns .audit-pane {border:0;border-top:1px solid var(--line);padding:20px 0 0}
+ .eval-filters {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px) {
+ body .console-sidebar {display:block;padding:10px clamp(16px,3vw,32px)}
+ body .console-sidebar .workspace-label,body .console-sidebar .console-nav {display:none}
+ .console-page-picker {display:flex;align-items:center;gap:16px;color:var(--muted);font-size:13px}
+ .console-page-picker select {min-width:0;max-width:100%;flex:1;min-height:44px}
+}
+@media(max-width:767px) {
+ body .masthead {gap:8px}
+ body .masthead nav {display:flex;gap:4px;flex-wrap:wrap}
+ body .masthead .nav-item:not([hidden]) {flex:1 1 auto;min-height:44px}
+ body .home-space .workspace-entry,body .home-space .workspace-entry:first-child {gap:12px;padding:20px}
+ body .entry-grid {margin-top:24px}
+ body .console {padding-inline:16px}
+ body #panel {padding:16px}
+ .rag-workspace,.rag-workspace #rag-form,.detail-columns {gap:16px}
+ .rag-suite-bar {grid-template-columns:1fr;gap:12px;padding-bottom:16px}
+ .rag-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #rag-form .rag-actions button:first-child {grid-column:1/-1}
+ .rag-workspace .mini-grid {grid-template-columns:1fr}
+ .console:has(.eval-tabs) .metrics,#rag-batch-output .metrics {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .eval-card-top {grid-template-columns:auto minmax(0,1fr);align-items:center;padding:12px}
+ .eval-card-top .eval-name {grid-column:1/-1;grid-row:1}
+ .eval-card-top .eval-badge {grid-row:2/4}
+ .eval-card-top .eval-enable,.eval-card-top .outline-button {justify-self:stretch;justify-content:center}
+ .eval-card-top .eval-enable {min-height:36px}
+ .eval-strip {grid-template-columns:repeat(2,minmax(0,1fr))}.eval-strip div:nth-child(3){border-left:0}.eval-strip div:nth-child(n+3){border-top:1px solid var(--line)}
+ body dialog:has(.detail-columns) {width:calc(100vw - 16px);max-height:94dvh;padding:16px}
+ .eval-modal-head {display:grid;grid-template-columns:auto minmax(0,1fr);padding-right:34px}
+ .eval-modal-head .eval-enable {margin-left:0}.eval-modal-head button {justify-self:stretch}
+ .eval-toolbar,.eval-tabs {gap:8px}
+}
+@media(max-width:460px) {
+ .eval-filters {grid-template-columns:minmax(0,1fr)}
+ .eval-filters input,.eval-filters select {width:100%}
+ .detail-columns .audit-grid {grid-template-columns:minmax(0,1fr)}
+ #rag-batch-output .table-wrap td,#rag-batch-output .table-wrap th {padding:8px}
+}
+/* Long prompts stay readable instead of becoming a two-line scroll box on phones. */
+@supports (field-sizing:content) {
+ body .rag-workspace #rag-query,body #detail .case-context textarea,body #detail .audit-pane textarea {
+  field-sizing:content;width:100%;height:auto;min-height:5rem;max-height:48dvh
+ }
+}

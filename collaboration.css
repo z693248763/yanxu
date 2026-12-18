@@ -1,0 +1,105 @@
+.copilot-space{max-width:1240px;margin:0 auto;padding:35px 0 70px}.copilot-grid,.history-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}.copilot-grid>*,.history-grid>*,.task-card{min-width:0}.copilot-space h2,.history-panel h2{font-size:17px;margin:25px 0 18px}.copilot-space h3{font-size:15px}.collab-toolbar{display:flex;gap:16px;align-items:end;flex-wrap:wrap;padding:18px 0;border-top:1px solid #ddd;border-bottom:1px solid #ddd}.collab-toolbar label{display:flex;flex-direction:column;gap:8px;font-size:12px;max-width:100%;min-width:100px}.collab-toolbar input,.collab-toolbar select{max-width:100%;padding:8px;border:1px solid #ccc;background:transparent;border-radius:0}.collab-create{max-width:600px}.collab-create textarea{min-height:100px}.collab-status{min-height:22px;white-space:pre-wrap}.utterance{border-top:1px solid #ddd;padding:18px 0;scroll-margin-top:30px}.utterance-meta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12px}.utterance-meta span{color:#777}.utterance-meta button{margin-left:auto}.utterance p,.assistant-exchange p,.summary-item p,.history-report{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}.utterance p,.assistant-exchange p,.summary-item p{font-size:14px}.utterance:target{outline:1px solid #555}.meeting-copilot{border-left:1px solid #ddd;padding-left:30px}.meeting-assistant-log{max-height:550px;overflow:auto}.assistant-exchange{border-bottom:1px solid #ddd;padding:12px 0}.assistant-exchange strong{display:block;font-weight:500;font-size:11px;color:#777}.assistant-exchange small{color:#777}.collab-consent{display:flex;gap:8px;align-items:start;font-size:12px;line-height:1.8;margin-bottom:18px}.collab-consent input,.task-pick input{width:16px;height:16px;flex-shrink:0}.meeting-summary{margin-top:50px;border-top:1px solid #999;padding-top:10px}.summary-item{padding:5px 0 15px}.source-jump{display:block;color:#666;font-size:12px;margin:6px 0;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}.task-card{padding:22px 0;border-top:1px solid #ccc}.task-pick{display:flex;gap:10px;align-items:center;margin-bottom:20px;font-size:14px}.task-card textarea{min-height:70px}.task-card blockquote{border-left:1px solid #999}.history-panel{border:1px solid #ccc;padding:22px;margin:20px 0 35px}.history-panel .collab-toolbar{border:0;padding:15px 0}.history-grid{grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr)}.history-item{width:100%;background:transparent;border:0;border-bottom:1px solid #ddd;padding:18px 8px;text-align:left;display:grid;gap:8px;overflow-wrap:anywhere}.history-item:hover{background:#f4f4f2}.history-item strong{font-size:13px;font-weight:500}.history-item span,.history-item small{font-size:11px;color:#666}.history-report{font:13px/1.9 var(--sans);background:transparent;max-height:650px;overflow:auto;border-top:1px solid #ddd;padding:18px 0}.weekly-task-context{margin-top:32px;border-top:1px solid #ccc}.weekly-task-context blockquote{font-size:12px;padding-left:12px;border-left:1px solid #ccc;color:#666}.copilot-space .row-actions{flex-wrap:wrap}.copilot-space .field textarea{width:100%}.copilot-space .mini-grid{min-width:0}.copilot-space .field input,.copilot-space select{max-width:100%;min-width:0}
+@media(max-width:768px){.copilot-grid,.history-grid{grid-template-columns:minmax(0,1fr);gap:25px}.meeting-copilot{border-left:0;padding-left:0;border-top:1px solid #ccc}.history-panel{padding:12px}.copilot-space{padding-top:20px}.copilot-space .mini-grid{grid-template-columns:minmax(0,1fr)}.collab-toolbar{gap:12px}.collab-toolbar label{flex:1 1 150px}.copilot-space .conversation-top{gap:10px;flex-wrap:wrap}.copilot-space h1{font-size:36px;overflow-wrap:anywhere}}
+
+@media(max-width:768px){.copilot-space{padding-left:20px;padding-right:20px}.copilot-space .collab-toolbar label{flex-basis:100%}.copilot-space .collab-toolbar select{width:100%}.copilot-space>.fine .table-link{display:inline-block;margin:8px 12px 0 0}}
+
+.meeting-info{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:12px;margin-bottom:22px}.meeting-info details{flex-basis:100%;margin:0}.meeting-info details p{margin:8px 0}.meeting-sources{margin:8px 0 14px}.meeting-sources summary{font-size:11px}.meeting-update-banner{display:flex;gap:20px;justify-content:space-between;align-items:center;background:var(--soft,#f7f7f7);border:1px solid #ccc;padding:20px;margin:20px 0}.meeting-update-banner p{margin:5px 0 0;font-size:12px}.meeting-update-banner .black-button{flex-shrink:0}.task-section-heading,.task-group-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.task-section-heading>label{font-size:12px;display:flex;align-items:center;gap:12px}.task-section-heading select{width:auto}.task-owner-group{border:1px solid #ccc;padding:0 20px;margin:22px 0}.task-owner-group[hidden]{display:none}.task-group-heading{padding:20px 0 6px}.task-group-heading h3{font-size:20px;font-family:var(--serif);margin:0}.task-group-heading h3 span{font:12px var(--sans);color:#777}.task-group-heading .task-pick{margin:0;font-size:12px}.task-card.task-selected{background:var(--soft,#f7f7f7);box-shadow:inset 3px 0 #111;padding-left:14px;padding-right:14px}.task-pick{min-height:32px}.task-pick input{width:19px;height:19px}.task-confirm-bar{position:sticky;bottom:0;background:white;border-top:1px solid #ccc;padding:18px 0;display:flex;gap:20px;justify-content:space-between;align-items:center;z-index:1}.task-confirm-bar span{font-size:12px}.task-card .field select,.task-card input[type=date]{width:100%;padding:10px;border:1px solid #ddd;background:white}.task-pick input:disabled{cursor:default}
+@media(max-width:768px){.meeting-update-banner{align-items:stretch;flex-direction:column}.task-owner-group{padding:0 12px}.task-section-heading>label{width:100%}.task-section-heading select{flex:1}.task-confirm-bar{gap:10px}.task-confirm-bar .black-button{padding:10px 12px}.task-group-heading{gap:10px}.task-group-heading h3{font-size:18px}}
+
+/* V4 · Warm meeting workspace; source records stay separate from AI output. */
+body .copilot-space{max-width:1360px;padding:28px 30px 60px}
+body .copilot-space>.chat-heading{padding:26px 0 23px}
+body .copilot-space .chat-heading h1{color:#854900;font:600 32px/1.5 var(--sans);overflow-wrap:anywhere}
+body .copilot-space h2{font:600 18px/1.5 var(--sans);color:#854900;margin:0 0 20px}
+body .copilot-space h3{font-size:16px;color:#854900}
+body .collab-toolbar{padding:19px 20px;background:#f3ead8;border:1px solid #ddcaa9;border-radius:10px;gap:17px;align-items:end}
+body .collab-toolbar label{font-size:13px;color:#854900}
+body .collab-toolbar input,body .collab-toolbar select{background:#faf9f5;color:#854900;border:1px solid #ddcaa9;font-size:14px;padding:10px;border-radius:7px}
+body .collab-status{font-size:13px;color:#854900;margin:15px 0;min-height:24px}
+body .collab-create{max-width:720px;margin:24px 0;background:#fff;border:1px solid #ddcaa9;border-top:5px solid #906a37;border-radius:11px;padding:25px}
+body .meeting-info{margin:21px 0;font-size:13px;color:#854900;padding:14px 18px;background:#faf9f5;border:1px solid #ddcaa9;border-radius:8px}
+body .copilot-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:23px;align-items:start}
+body .meeting-transcript{background:#fff;border:1px solid #ddcaa9;border-top:5px solid #906a37;border-radius:11px;padding:23px;min-width:0}
+body .meeting-copilot{background:#f3ead8;border:1px solid #ddcaa9;border-top:5px solid #906a37;border-radius:11px;padding:23px;min-width:0}
+body .utterance-list{min-width:0}
+body .utterance{border-top:1px solid #ddcaa9;padding:19px 0}
+body .utterance:first-child{border-top:0;padding-top:0}
+body .utterance-meta{font-size:13px;color:#854900;gap:12px}
+body .utterance-meta strong{font-weight:600;color:#854900}
+body .utterance-meta span{color:#854900;font-size:12px}
+body .utterance p{color:#593c28;font-size:14px}
+body .utterance:target{outline:3px solid #b39771;outline-offset:5px;border-radius:5px}
+body .meeting-transcript #meeting-entry{background:#faf9f5;border:1px solid #ddcaa9;border-radius:8px;padding:18px;margin-top:10px}
+body .meeting-copilot .field>span,body .meeting-transcript .field>span{color:#854900;font-size:13px}
+body .meeting-copilot textarea{background:#faf9f5;border-color:#ddcaa9}
+body .collab-consent{color:#854900;font-size:12px}
+body .meeting-assistant-log{padding:0;max-height:550px}
+body .assistant-exchange{background:#faf9f5;border:1px solid #ddcaa9;border-radius:8px;padding:15px;margin-bottom:15px}
+body .assistant-exchange p{font-size:14px;color:#593c28;margin-bottom:12px}
+body .assistant-exchange p:last-child{margin-bottom:0}
+body .assistant-exchange strong{font-size:12px;font-weight:600;color:#854900;margin-bottom:5px}
+body .meeting-summary{border:1px solid #ddcaa9;border-top:5px solid #906a37;border-radius:11px;background:#fff;margin-top:28px;padding:25px}
+body .meeting-summary>section{background:#faf9f5;border:1px solid #ddcaa9;border-radius:8px;padding:19px;margin:18px 0}
+body .meeting-summary>section>h3{margin:0 0 13px;color:#854900}
+body .summary-item p{color:#593c28;font-size:14px}
+body .summary-item:last-child{padding-bottom:0}
+body .meeting-sources{padding:0 12px 0 0}
+body .meeting-sources summary{color:#854900;font-size:12px}
+body .source-jump{color:#854900;font-size:12px}
+body .meeting-update-banner{background:#f3ead8;border:1px solid #b39771;border-left:5px solid #906a37;border-radius:8px;color:#854900;padding:18px;margin-top:0}
+body .meeting-update-banner strong{font-size:15px;color:#854900}
+body .meeting-update-banner p{font-size:13px}
+body .task-section-heading{margin-top:30px;margin-bottom:18px}
+body .task-section-heading h2{margin:0}
+body .task-section-heading>label{font-size:13px;color:#854900}
+body .task-owner-group{background:#faf9f5;border:1px solid #ddcaa9;border-radius:9px;padding:0 20px;margin:18px 0}
+body .task-group-heading{padding:19px 0 13px}
+body .task-group-heading h3{font:600 19px/1.5 var(--sans);color:#854900}
+body .task-group-heading h3 span{font-size:12px;color:#906a37}
+body .task-group-heading .task-pick{font-size:13px;color:#854900}
+body .task-card{border-top:1px solid #ddcaa9;padding:20px 0}
+body .task-card .field>span{font-size:13px;color:#854900}
+body .task-card.task-selected{background:#f3ead8;box-shadow:inset 4px 0 #906a37;padding:18px 15px;border-radius:6px}
+body .task-pick{font-size:14px;color:#854900}
+body .task-card .field select,body .task-card input[type=date]{border-color:#ddcaa9;border-radius:7px;background:#fff;font-size:14px}
+body .task-confirm-bar{background:#faf9f5;border:1px solid #ddcaa9;border-radius:8px;padding:17px 18px;bottom:10px;color:#854900;gap:14px}
+body .task-confirm-bar span{font-size:13px}
+
+/* Weekly history uses the current module palette without changing its actions. */
+body .history-panel{background:#f3f5ef;border:1px solid #bfd0c5;border-top:5px solid #446249;border-radius:11px;padding:22px;margin-top:22px}
+body .history-panel h2{font:600 18px/1.5 var(--sans);color:#243e34;margin-top:0}
+body .history-panel .collab-toolbar{background:#e5ede6;border:1px solid #bfd0c5;padding:15px}
+body .history-panel .collab-toolbar label{color:#446249}
+body .history-panel .collab-toolbar input,body .history-panel .collab-toolbar select{border-color:#bfd0c5;color:#446249;background:#fff}
+body .history-item{background:#f3f5ef;border:1px solid #bfd0c5;border-radius:8px;margin-bottom:10px;padding:15px}
+body .history-item:hover{background:#e5ede6}
+body .history-item strong{font-size:14px;color:#446249}
+body .history-item span,body .history-item small{font-size:12px;color:#446249}
+body .history-report{background:#fff;border:1px solid #bfd0c5;border-radius:8px;padding:18px;font-size:14px;color:#446249}
+body .weekly-task-context{background:#f3f5ef;border:1px solid #bfd0c5;border-radius:8px;padding:20px;margin-top:22px}
+body .weekly-task-context blockquote{font-size:13px;color:#446249;border-left:3px solid #567667}
+@media(max-width:1000px){body .copilot-space{padding-left:24px;padding-right:24px}body .meeting-transcript,body .meeting-copilot{padding:20px}body .copilot-grid{gap:20px}}
+@media(max-width:768px){
+ body .copilot-grid,body .history-grid{grid-template-columns:minmax(0,1fr);gap:21px}
+ body .meeting-copilot{border-left:1px solid #ddcaa9;border-top:5px solid #906a37;padding:20px}
+ body .copilot-space .collab-toolbar label{flex-basis:100%}
+ body .task-confirm-bar{gap:12px;flex-wrap:wrap}
+ body .task-confirm-bar .black-button{min-height:42px;padding:10px 14px}
+ body .task-section-heading>label{width:100%}
+}
+@media(max-width:650px){
+ body .copilot-space{padding:22px 16px 40px}
+ body .copilot-space .chat-heading h1{font-size:27px}
+ body .collab-toolbar{padding:16px}
+ body .collab-toolbar input,body .collab-toolbar select{font-size:16px}
+ body .meeting-transcript,body .meeting-copilot,body .meeting-summary{padding:18px}
+ body .collab-create{padding:20px}
+ body .meeting-transcript #meeting-entry{padding:15px}
+ body .meeting-summary>section{padding:15px}
+ body .task-owner-group{padding-left:13px;padding-right:13px}
+ body .task-card.task-selected{padding-left:12px;padding-right:12px}
+ body .task-group-heading h3{font-size:18px}
+ body .task-confirm-bar{padding:14px;bottom:6px}
+ body .history-panel{padding:17px}
+ body .history-panel .collab-toolbar{padding:12px}
+}

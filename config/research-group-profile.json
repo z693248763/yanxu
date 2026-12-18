@@ -1,0 +1,24 @@
+{
+  "group_id": "research-team",
+  "name": "我的课题组",
+  "discipline": "跨学科研究",
+  "reviewer_role": "导师",
+  "focus": [
+    "研究问题",
+    "方法与验证"
+  ],
+  "evidence_criteria": [
+    "能追溯到本周真实材料",
+    "区分已完成的工作与计划"
+  ],
+  "tone": "清晰具体，给出下一步",
+  "sections": [
+    "本周目标",
+    "阅读与学习",
+    "研究进展",
+    "问题与思考",
+    "下周计划",
+    "补充记录"
+  ],
+  "slides_per_section": 2
+}

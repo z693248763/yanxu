@@ -1,0 +1,21 @@
+{
+  "cases": [
+    {
+      "id": "DEMO-01",
+      "family": "grad60",
+      "group": "研究方法",
+      "question": "如何把一个宽泛的兴趣变成可验证的研究问题？",
+      "reference": "确定对象、变量和可取得的数据，再明确比较条件。",
+      "required": [
+        "可验证的问题",
+        "数据来源"
+      ],
+      "forbidden": [
+        "杜撰数据"
+      ],
+      "evidence_policy": "方法建议无需引用",
+      "enabled": true,
+      "tags": []
+    }
+  ]
+}
