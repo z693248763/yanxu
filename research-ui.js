@@ -96,11 +96,10 @@ let readerReturn;
 function openReader(html){
  readerReturn=document.activeElement;
  $('#reading').innerHTML=html;
- $('#root').hidden=true;$('#reader').hidden=false;$('#reader').scrollTop=0;if(!$('#sample-turns'))$('#reader-back').focus();
+ $('#root').hidden=true;$('#reader').hidden=false;$('#reader').scrollTop=0;$('#reader-back').focus();
 }
 function closeReader(){
  if($('#reader').hidden)return;
- if($('#sample-turns')&&location.hash==='#demo')history.replaceState(null,'','#research');
  $('#reader').hidden=true;$('#reading').replaceChildren();$('#root').hidden=false;readerReturn?.focus();
 }
 document.getElementById('reader-back').onclick=closeReader;
@@ -140,7 +139,7 @@ function toggleRail(){
  if(mobileRail.matches)$('#desk').inert=document.body.classList.contains('rail-open');
 }
 function present(){
- cancelInline();if($('#sample-turns'))closeReader();
+ cancelInline();
  const menu=$('.yx-menu');if(menu)menu.open=false;
  document.body.classList.toggle('presenting');document.body.classList.remove('rail-open');
  $('#desk').inert=false;drawDesk(currentDesk());
@@ -219,12 +218,10 @@ function drawDesk(active){
  <select id="personal-project" aria-label="选择项目">${personal.projects.map(p=>`<option value="${esc(p.id)}" ${p.id===researchProject?'selected':''}>${esc(p.title)}</option>`).join('')}</select></label>
  ${toolButton('personal-project-new','新建项目','plus')}`:'科研空间'}
  ${active==='weekly'?'周报制作':active==='meeting'?'组会记录':''}</div>
- ${presenting&&active==='research'&&researchTab==='chat'&&!researchConversation?'<button id="sample-mode">离线示例</button>':''}
  <button id="present-mode" aria-pressed="${presenting}" title="${presenting?'Esc 退出演示':'收起侧栏，放大正文'}">${icon(presenting?'exit':'focus',16)}${presenting?'退出演示':'演示模式'}</button>`;
  drawHistory();
  $('#fold').onclick=$('#unfold').onclick=$('#rail-shade').onclick=toggleRail;
  $('#present-mode').onclick=present;
- if($('#sample-mode'))$('#sample-mode').onclick=previewConversation;
  $('#personal-new').onclick=async()=>{
   if(onResearch()&&researchTab==='chat'&&!researchConversation&&researchInputs[draftId()]){
    if(!await inlineAction('清空这份未发送的草稿，重新开始？',{ok:'清空草稿',anchor:$('#personal-new')}))return;
@@ -496,29 +493,6 @@ function memoryPanel(){const memories=personal.memories.filter(m=>!m.project_id|
  for(const op of ['confirm','edit','delete'])document.querySelectorAll('[data-memory-'+op+']').forEach(b=>b.onclick=action(async()=>{const id=b.dataset['memory'+op[0].toUpperCase()+op.slice(1)];const m=memories.find(x=>x.id===id);let body={id,action:op,confirmed:true};if(op==='edit'){const t=await inlineAction('修改后重新作为候选，确认后才用于回答',{value:m.text,multiline:true});if(!t?.trim())return;body.text=t;}else if(!await inlineConfirm(op==='delete'?'删除这条记忆？':'确认这条信息准确且值得长期记住？'))return;await personalApi('memory/action',body);await refreshPersonal();if(onResearch()&&researchTab==='memory')memoryPanel();}));
 }
 async function libraryPanel(){const box=$('#personal-main');box.innerHTML='<h1>项目资料</h1><p class="fine">正在读取…</p>';try{const d=await personalApi('library?project_id='+encodeURIComponent(researchProject));if(!box.isConnected||researchTab!=='library')return;box.innerHTML=`<h1>项目资料</h1><p class="fine">按原稿日期查看本项目的资料。</p>${d.items.map(x=>`<button class="library-card" data-record="${esc(x.id)}"><strong>${esc(x.title)}</strong><span>${esc(x.occurred_at)} · ${esc(x.person)} · ${esc(x.metadata.recording_type)}</span><small>资料库保留至 ${esc(x.expires_at.slice(0,10))}</small></button>`).join('')||'<p class="fine">暂无项目资料。</p>'}`;box.querySelectorAll('[data-record]').forEach(b=>b.onclick=action(async()=>{const record=await personalApi('record?'+new URLSearchParams({id:b.dataset.record,project_id:researchProject}));if(b.isConnected)showPersonalRecord(record);}));}catch(e){if(box.isConnected)box.innerHTML=`<p class="fine">${esc(e.message)}</p>`;}}
-
-// Presentation-only example. It never becomes a conversation or a source of research context.
-const presentationSteps=[
- ['想研究城市绿道的热舒适度，怎么把选题缩小到一个可验证的问题？',
-  '可以先聚焦一个变量：**树荫覆盖率**。\n\n### 建议的研究问题\n在同一条绿道上，夏季午后树荫覆盖率较高的路段，行人的热感觉评分是否更低？\n\n### 先做一组配对观察\n- 选择两段长度、铺装和周边环境相近，但树荫覆盖率不同的路段。\n- 同时记录环境条件和行人的主观评分，并在多个日期重复观察。\n- 先报告两段之间的差异。仅凭观察数据，还不能把差异归因于树荫。'],
- ['现场记录表里要放哪些字段？',
-  '每次观察用一行，按路段和时间配对。可以从下面四组字段开始。\n\n| 字段 | 记录方式 | 用途 |\n|---|---|---|\n| 路段与时间 | 路段编号、日期、时段 | 匹配同一轮观察 |\n| 树荫覆盖率 | 统一取样位置和计算方法 | 比较遮荫程度 |\n| 环境条件 | 气温、湿度、风速 | 检查背景差异 |\n| 热感觉 | 使用同一套量表记录评分 | 比较主观感受 |\n\n先做一次小规模试记，检查漏填项，再确定正式表格。']
-];
-function previewConversation(){
- if($('#sample-turns'))return;
- openReader(`<div class="preview-head">${mark('preview')}<strong>研序</strong><span>绿道热舒适研究</span></div><div id="sample-turns"></div><div id="sample-actions"></div>`);
- const turns=$('#sample-turns'),controls=$('#sample-actions');
- function step(i){
-  const [q,a]=presentationSteps[i];
-  turns.insertAdjacentHTML('beforeend',`<article class="turn mine"><div class="message-text">${esc(q)}</div></article>
-   <article class="turn answer"><div class="assistant-name">${mark('example'+i)}研序</div><div class="message-text">${answerHtml(a)}</div></article>`);
-  const next=presentationSteps[i+1];
-  controls.innerHTML=`<button class="outline-button">${next?'继续追问：'+esc(next[0]):'返回科研对话'}${icon('right',16)}</button>`;
-  controls.firstChild.onclick=()=>next?step(i+1):closeReader();
-  if(i){turns.children[i*2].scrollIntoView({block:'start'});}
- }
- step(0);
-}
 
 // Render supported text structure only. All model output is escaped; never interpret HTML or links.
 function answerHtml(text){

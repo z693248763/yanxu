@@ -145,14 +145,10 @@ function render(){const id=++transitionId,root=$('#root');root.classList.add('pa
  document.body.dataset.workspace=active;
  document.querySelectorAll('.masthead [data-view]').forEach(b=>{const chosen=b.dataset.view===active;b.classList.toggle('active',chosen);if(chosen)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
  document.title=({research:'科研空间',weekly:'周报',meeting:'组会',console:'控制台'})[active]+' · 研序';
- const demo=active==='research'&&location.hash==='#demo';
- if(demo){
-  document.body.classList.add('presenting');researchTab='chat';researchConversation=null;
- }
  if(active!=='research')drawDesk(active);
  if(active==='meeting')meetingPage();
  else if(active==='weekly')weeklyPage();
- else if(active==='research'){researchPage();if(demo)previewConversation();}
+ else if(active==='research')researchPage();
  else consoleView();
  root.scrollTop=0;
  showBusinessTestNotice();
@@ -289,7 +285,7 @@ $('#all-results').onclick=()=>{clearTimeout(timer);run=null;results();};$('#refr
 }
 function rowDetail(id){reviewRow(run,id);}
 function settings(){
-$('#panel').innerHTML=`<div class="model-grid">${['agent','weekly','judge'].map(role=>{const c=state.config[role];return `<section class="model-panel"><h2>${role==='agent'?'科研问答':role==='weekly'?'周报生成':'回答评分'}</h2><div class="model-state">${c.key_configured?'已配置':'待配置'}</div>${field('服务地址（Base URL）',role+'-url',c.base_url)}${field('模型 ID',role+'-model',c.model)}${field('API Key（留空保留，换地址需重填）',role+'-key','','password')}<label class="checkbox-line"><input type="checkbox" id="${role}-clear">清除已保存的 Key</label><button class="outline-button" data-test="${role}">检查连接与模型</button><div id="${role}-connection" class="connection-result"></div></section>`;}).join('')}</div><button id="save-models" class="black-button">保存连接</button><details class="rule-block"><summary>评分标准</summary><div class="judge-text">${esc(state.rubric)}</div></details>`;
+$('#panel').innerHTML=`<div class="model-grid">${['agent','weekly','judge'].map(role=>{const c=state.config[role];return `<section class="model-panel"><h2>${role==='agent'?'科研问答':role==='weekly'?'周报生成':'回答评分'}</h2><div class="model-state">${c.key_configured?'已配置':'待配置'}</div>${field('模型服务地址（可自定义）',role+'-url',c.base_url)}${field('模型 ID',role+'-model',c.model)}${field('API Key（留空保留，换地址需重填）',role+'-key','','password')}<label class="checkbox-line"><input type="checkbox" id="${role}-clear">清除已保存的 Key</label><button class="outline-button" data-test="${role}">检查连接与模型</button><div id="${role}-connection" class="connection-result"></div></section>`;}).join('')}</div><button id="save-models" class="black-button">保存连接</button><details class="rule-block"><summary>评分标准</summary><div class="judge-text">${esc(state.rubric)}</div></details>`;
 $('#panel').insertAdjacentHTML('beforeend',searchSettings());bindSearchSettings();installHostSetup();if(consoleAccess.host)installUsageLink();
 $('#save-models').onclick=action(async()=>{const b={};for(const r of ['agent','weekly','judge'])b[r]={base_url:$('#'+r+'-url').value.trim(),model:$('#'+r+'-model').value.trim(),api_key:$('#'+r+'-key').value,clear_key:$('#'+r+'-clear').checked};state.config=await api('config',b);settings();toast('配置已保存，密钥输入已清空');});document.querySelectorAll('[data-test]').forEach(b=>b.onclick=action(async()=>{const r=b.dataset.test;$('#'+r+'-connection').textContent='正在验证…';try{const d=await api('models',{role:r});$('#'+r+'-connection').textContent=(d.selected_available?'当前模型可用':'请从模型列表中核对当前 model ID')+'\n'+d.models.join('\n');}catch(e){$('#'+r+'-connection').textContent=e.message;}}));}
 (async()=>{try{state=emptyWorkbench();await refreshConsoleAccess();await loadWorkspaceUser();view=location.hash.startsWith('#console')||location.hash==='#mockreports'?'console':location.hash==='#meeting'?'meeting':'chat';if(view==='chat'){workspace=location.hash==='#weekly'?'weekly':'research';}if(location.hash==='#mockreports')tab='mockreports';else if(pageInfo[location.hash.slice(9)])tab=location.hash.slice(9);render();const active=state.runs.find(r=>['queued','running','cancelling'].includes(r.status));if(active&&view==='console'&&tab==='results'&&!consoleDeepLink())await loadRun(active.id);}catch(e){$('#root').innerHTML=`<p class="error-note">请检查本地服务连接：${esc(e.message)}。请运行 npm start。</p>`;}})();
@@ -356,7 +352,7 @@ document.querySelectorAll('[data-journal-week]').forEach(btn=>btn.onclick=()=>se
 $('#export-mock').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(original,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='学生甲-六期周报与反馈.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
 }catch(e){if(tab==='mockreports')$('#panel').innerHTML=`<p class="error-note">${esc(e.message)}</p>`;}}
 
-window.addEventListener('hashchange',()=>{if(!state)return;const hash=location.hash;if(hash==='#mockreports'){view='console';tab='mockreports';}else if(hash.startsWith('#console')){view='console';const target=hash.slice(9);tab=pageInfo[target]?target:'overview';}else if(['','#home','#demo','#research','#weekly','#chat'].includes(hash)){workspace=hash==='#weekly'?'weekly':'research';view='chat';}else if(hash==='#meeting'){view='meeting';}else return;render();});
+window.addEventListener('hashchange',()=>{if(!state)return;const hash=location.hash;if(hash==='#mockreports'){view='console';tab='mockreports';}else if(hash.startsWith('#console')){view='console';const target=hash.slice(9);tab=pageInfo[target]?target:'overview';}else if(['','#home','#research','#weekly','#chat'].includes(hash)){workspace=hash==='#weekly'?'weekly':'research';view='chat';}else if(hash==='#meeting'){view='meeting';}else return;render();});
 async function weeklyProfilePage(){
  $('#panel').innerHTML='<p class="fine">正在载入课题组画像…</p>';
  try{const p=await api('weekly/profile');if(tab!=='weeklyprofile')return;

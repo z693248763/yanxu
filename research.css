@@ -230,17 +230,6 @@ body[data-workspace=console] #detail[open]{position:relative;inset:auto;margin:0
 body #detail #close-detail{position:static;display:block;width:auto;margin:0 0 16px;padding:0 12px;border:1px solid var(--line);background:white;border-radius:9px;font:14px var(--sans)}
 
 
-#desk-head #sample-mode{font:14px var(--sans);color:#315fe6;padding:7px 8px;border-radius:9px}
-#desk-head #sample-mode:hover{background:var(--soft)}
-#desk:has(#sample-turns) #sample-mode{display:none}
-.preview-head{display:flex;align-items:center;gap:10px;margin-bottom:22px}
-.preview-head .yx-mark{width:35px}
-.preview-head span{margin-left:auto;color:#5a6e93;font-size:13px}
-#reader:has(#sample-turns){padding-top:0}
-#reader:has(#sample-turns) #reader-back{display:none}
-#sample-actions{text-align:right;margin:8px auto}
-#sample-actions button{white-space:normal}
-#sample-turns .turn{scroll-margin-top:16px}
 .turn-section{font-size:1.08em}
 .answer-grid{overflow:auto;white-space:normal}
 .answer-grid table{border-collapse:collapse;width:100%;min-width:410px}
@@ -264,14 +253,10 @@ body #detail #close-detail{position:static;display:block;width:auto;margin:0 0 1
 #desk .tool-stage :is(.product-personnel,.product-job,.paper-card) h2{font:600 18px var(--sans)}
 @media(max-width:550px){
  #desk .product-metrics>span{padding:12px}
- .preview-head{gap:6px}
- .preview-head span{font-size:11px}
  .presenting .turn .message-text{font-size:17px}
 }
 
 
-#sample-actions button{display:inline-flex;align-items:center;gap:9px}
-#desk:has(#sample-turns) .project-picker:after{content:"离线示例";font-size:13px;color:#54678e;font-weight:400}
 #desk .product-upload .field{margin:0}
 #rail .inline-action{width:100%;padding:10px 12px;font-size:13px;line-height:1.7;background:white;border:1px solid var(--line);border-radius:12px}
 #rail .inline-action .row-actions{display:flex;gap:8px;margin:9px 0 0}
